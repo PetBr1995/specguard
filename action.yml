@@ -1,0 +1,41 @@
+# @req US6
+name: SpecGuard
+description: Verifica se o código entrega o que as specs prometem
+branding:
+  icon: check-circle
+  color: green
+
+inputs:
+  path:
+    description: Pasta do repositório a verificar, relativa ao workspace
+    default: "."
+  ignore:
+    description: Pastas ignoradas na varredura, separadas por vírgula
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 20
+
+    - name: Instalar e compilar o SpecGuard
+      shell: bash
+      working-directory: ${{ github.action_path }}/cli
+      run: npm ci && npm run build
+
+    - name: Verificar specs
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+        TARGET: ${{ inputs.path }}
+        IGNORE: ${{ inputs.ignore }}
+      run: |
+        report="$RUNNER_TEMP/specguard-report.md"
+        rm -f "$report"
+        status=0
+        node "$ACTION_PATH/cli/dist/cli.js" check "$GITHUB_WORKSPACE/$TARGET" \
+          --ignore "$IGNORE" --out "$report" || status=$?
+        if [ -f "$report" ]; then cat "$report" >> "$GITHUB_STEP_SUMMARY"; fi
+        exit $status
