@@ -46,3 +46,4 @@ Outras linguagens além de TS/JS/Python, UI web, suporte a monorepos complexos.
 - [ ] O próprio SpecGuard passa no SpecGuard (dogfooding) no CI.
 - [ ] README com vídeo curto do antes/depois.
 - **RF99** — Exportar o relatório em PDF.
+- **RF99** — Exportar o relatório em PDF.
