@@ -32,6 +32,6 @@ Legenda: ✅ feito · ⬜ a fazer
 - ⬜ T041 Configurar no Claude Code e gravar demo
 
 ## Fase 5 — CI e portfólio
-- ⬜ T050 GitHub Action que roda `specguard check` e comenta no PR
+- ✅ T050 GitHub Action que roda `specguard check` e comenta no PR
 - ⬜ T051 README com vídeo/GIF do antes/depois
 - ⬜ T052 Post no LinkedIn

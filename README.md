@@ -23,6 +23,31 @@ npm run check -- ../examples/demo-repo
 ⚠️ T004 está ✅ mas o RF3 não existe no código
 ```
 
+## Usar como GitHub Action
+```yaml
+on: pull_request
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  specguard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: PetBr1995/specguard@main
+```
+O relatório aparece no resumo da execução e em um comentário no pull request, atualizado a cada push. O job falha se houver requisito ausente.
+
+| Entrada | Padrão | Para quê |
+|---|---|---|
+| `path` | `.` | Pasta a verificar |
+| `ignore` | vazio | Pastas ignoradas, separadas por vírgula |
+| `comment` | `true` | Liga ou desliga o comentário no PR |
+
+Em PRs vindos de forks o token é somente leitura: o comentário é pulado com um aviso.
+
 ## Como vincular código a requisitos
 Adicione um comentário no arquivo:
 ```ts
@@ -43,7 +68,7 @@ O próprio SpecGuard é desenvolvido com SDD e verificado por ele mesmo no CI:
 | 2 | Vínculo semântico (sem marcações) | Python/FastAPI, embeddings, PostgreSQL + pgvector |
 | 3 | Veredito do Claude por requisito, citando trechos | Anthropic SDK |
 | 4 | Servidor MCP para usar dentro do Claude Code | MCP SDK |
-| 5 | GitHub Action que comenta no PR | GitHub Actions |
+| 5 ✅ | GitHub Action que comenta no PR | GitHub Actions |
 
 Detalhes em `specs/001-specguard-mvp/`.
 

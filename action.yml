@@ -12,6 +12,12 @@ inputs:
   ignore:
     description: Pastas ignoradas na varredura, separadas por vírgula
     default: ""
+  comment:
+    description: Comenta o relatório no pull request ("true" ou "false")
+    default: "true"
+  github-token:
+    description: Token usado para comentar; o workflow precisa de pull-requests write
+    default: ${{ github.token }}
 
 runs:
   using: composite
@@ -39,3 +45,24 @@ runs:
           --ignore "$IGNORE" --out "$report" || status=$?
         if [ -f "$report" ]; then cat "$report" >> "$GITHUB_STEP_SUMMARY"; fi
         exit $status
+
+    - name: Comentar no pull request
+      if: ${{ !cancelled() && github.event_name == 'pull_request' && inputs.comment == 'true' }}
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.github-token }}
+        PR: ${{ github.event.pull_request.number }}
+      run: |
+        report="$RUNNER_TEMP/specguard-report.md"
+        [ -f "$report" ] || exit 0
+        marker="<!-- specguard-report -->"
+        body="$RUNNER_TEMP/specguard-comment.md"
+        { echo "$marker"; head -c 60000 "$report"; } > "$body"
+        # Atualiza o comentário anterior em vez de criar um novo a cada push
+        id=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" --paginate \
+          --jq ".[] | select(.body | startswith(\"$marker\")) | .id" | head -n 1) || id=""
+        if [ -n "$id" ]; then
+          gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -F body=@"$body" > /dev/null
+        else
+          gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" -F body=@"$body" > /dev/null
+        fi || echo "::warning::SpecGuard não conseguiu comentar. Confira a permissão pull-requests: write."
