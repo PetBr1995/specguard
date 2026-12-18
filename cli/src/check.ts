@@ -17,3 +17,4 @@ export function check(root: string, ignore: string[] = []): { report: string; ex
   const result = linkExplicit(requirements, scanRepo(root, ignore), tasks);
   return { report: renderReport(result), exitCode: exitCodeFor(result) };
 }
+// @req RF99
