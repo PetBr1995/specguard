@@ -4,6 +4,8 @@
 
 Em Spec-Driven Development (Spec Kit + Claude Code), specs e código se afastam com o tempo: requisitos ficam sem implementação, tarefas são marcadas ✅ sem teste e aparece código que nenhuma spec pede. O **SpecGuard** lê `specs/**/spec.md` e `tasks.md`, analisa o repositório e gera um relatório de rastreabilidade — e quebra o CI quando algo prometido não foi entregue.
 
+![Demonstração: o check passa, falha quando a spec ganha um requisito sem código e volta a passar quando o requisito é vinculado](docs/demo.gif)
+
 ![Comentário do SpecGuard em um pull request, com a cobertura da spec e o status de cada requisito](docs/comentario-pr.jpg)
 
 ## Exemplo

@@ -33,5 +33,5 @@ Legenda: ✅ feito · ⬜ a fazer
 
 ## Fase 5 — CI e portfólio
 - ✅ T050 GitHub Action que roda `specguard check` e comenta no PR
-- ⬜ T051 README com vídeo/GIF do antes/depois
+- ✅ T051 README com vídeo/GIF do antes/depois
 - ⬜ T052 Post no LinkedIn
