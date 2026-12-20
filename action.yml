@@ -1,5 +1,5 @@
 # @req US6
-name: SpecGuard
+name: SpecGuard — Spec Drift Check
 description: Verifica se o código entrega o que as specs prometem
 branding:
   icon: check-circle
