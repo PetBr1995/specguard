@@ -1,11 +1,36 @@
 {
   "name": "specguard",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Detecta spec drift entre specs do Spec Kit e o código",
-  "bin": { "specguard": "dist/cli.js" },
+  "bin": {
+    "specguard": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "spec-driven-development",
+    "sdd",
+    "spec-drift",
+    "traceability",
+    "mcp",
+    "github-actions",
+    "cli"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/PetBr1995/specguard.git",
+    "directory": "cli"
+  },
+  "homepage": "https://github.com/PetBr1995/specguard#readme",
   "scripts": {
     "build": "tsc",
+    "prepublishOnly": "npm run build",
     "check": "tsx src/cli.ts check",
+    "suggest": "tsx src/cli.ts suggest",
+    "mcp": "tsx src/cli.ts mcp",
     "test": "jest --coverage"
   },
   "devDependencies": {

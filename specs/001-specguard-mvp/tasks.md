@@ -12,7 +12,7 @@ Legenda: ✅ feito · ⬜ a fazer
 - ✅ T007 `specguard check` com exit code — RF8
 - ✅ T008 Repositório de exemplo em `examples/demo-repo`
 - ✅ T009 Marcar o próprio código do SpecGuard com `@req` e rodar dogfooding
-- ⬜ T010 Publicar no GitHub + CI verde
+- ✅ T010 Publicar no GitHub + CI verde
 
 ## Fase 2 — Vínculo semântico (RF9)
 - ⬜ T020 `docker compose up` com pgvector + embedder
@@ -28,10 +28,10 @@ Legenda: ✅ feito · ⬜ a fazer
 - ⬜ T033 Testes com cliente mockado
 
 ## Fase 4 — Servidor MCP (RF11)
-- ⬜ T040 Servidor stdio com `list_requirements`, `check_requirement`, `coverage_report`
+- ✅ T040 Servidor stdio com `list_requirements`, `check_requirement`, `coverage_report`
 - ⬜ T041 Configurar no Claude Code e gravar demo
 
 ## Fase 5 — CI e portfólio
 - ✅ T050 GitHub Action que roda `specguard check` e comenta no PR
 - ✅ T051 README com vídeo/GIF do antes/depois
-- ⬜ T052 Post no LinkedIn
+- ✅ T052 Post no LinkedIn

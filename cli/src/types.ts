@@ -36,3 +36,20 @@ export interface LinkResult {
   orphanFiles: string[]; // código sem nenhum @req
   staleTasks: Task[]; // tarefas ✅ que citam requisito ausente
 }
+
+export type ReportFormat = "markdown" | "json" | "sarif";
+
+export interface SpecGuardConfig {
+  specs?: string[];
+  tasks?: string[];
+  ignore?: string[];
+  format?: ReportFormat;
+}
+
+export interface LinkSuggestion {
+  file: string;
+  requirementId: string;
+  requirementText: string;
+  score: number;
+  comment: string;
+}

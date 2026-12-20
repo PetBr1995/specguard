@@ -1,7 +1,7 @@
 // @req RF3
-import { readdirSync, readFileSync } from "node:fs";
-import { join, relative } from "node:path";
-import type { SourceFile } from "../types";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { join, relative, resolve } from "node:path";
+import type { SourceFile, SpecGuardConfig } from "../types";
 import { IGNORED_DIRS, isConfigFile, isSourceFile, isTestFile } from "./classify";
 
 /** Percorre o repositório e devolve os arquivos-fonte (I/O — borda do sistema). */
@@ -23,22 +23,35 @@ export function scanRepo(root: string, ignore: string[] = []): SourceFile[] {
   return files.sort((a, b) => a.path.localeCompare(b.path));
 }
 
-/** Encontra todos os spec.md e tasks.md dentro de specs/. */
-export function findSpecFiles(root: string): { specs: string[]; tasks: string[] } {
-  const specs: string[] = [];
-  const tasks: string[] = [];
+function collectMarkdown(target: string, defaultName: string): string[] {
+  if (!existsSync(target)) return [];
+  if (statSync(target).isFile()) return [target];
+  const found: string[] = [];
   const walk = (dir: string) => {
     for (const entry of readdirSync(dir, { withFileTypes: true })) {
       const full = join(dir, entry.name);
       if (entry.isDirectory()) walk(full);
-      else if (entry.name === "spec.md") specs.push(full);
-      else if (entry.name === "tasks.md") tasks.push(full);
+      else if (entry.name === defaultName) found.push(full);
     }
   };
-  try {
-    walk(join(root, "specs"));
-  } catch {
-    // sem pasta specs/
+  walk(target);
+  return found;
+}
+
+/** Encontra specs e tasks usando `.specguardrc.json` ou padrão `specs/{spec,tasks}.md`. */
+export function findSpecFiles(root: string, config: SpecGuardConfig = {}): { specs: string[]; tasks: string[] } {
+  const specTargets = config.specs?.length ? config.specs : ["specs"];
+  const taskTargets = config.tasks?.length ? config.tasks : ["specs"];
+
+  const specs = new Set<string>();
+  const tasks = new Set<string>();
+
+  for (const rel of specTargets) {
+    for (const file of collectMarkdown(resolve(root, rel), "spec.md")) specs.add(file);
   }
-  return { specs: specs.sort(), tasks: tasks.sort() };
+  for (const rel of taskTargets) {
+    for (const file of collectMarkdown(resolve(root, rel), "tasks.md")) tasks.add(file);
+  }
+
+  return { specs: [...specs].sort(), tasks: [...tasks].sort() };
 }
