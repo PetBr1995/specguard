@@ -37,4 +37,4 @@ Legenda: ✅ feito · ⬜ a fazer
 - ✅ T051 README com vídeo/GIF do antes/depois
 - ✅ T052 Post no LinkedIn
 - ✅ T053 Publicar a Action no GitHub Marketplace (v0.2.1)
-- ⬜ T054 Publicar `@petbr1995/specguard` no npm (o nome `specguard` já é de outro mantenedor): `npm login` e `npm publish` em `cli/`
+- ✅ T054 Publicar `@petbr1995/specguard` no npm (o nome `specguard` já era de outro mantenedor); `npx -y @petbr1995/specguard mcp` verificado

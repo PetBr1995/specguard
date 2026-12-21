@@ -1,6 +1,7 @@
 # SpecGuard
 
 [![CI](https://github.com/PetBr1995/specguard/actions/workflows/ci.yml/badge.svg)](https://github.com/PetBr1995/specguard/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/@petbr1995/specguard)](https://www.npmjs.com/package/@petbr1995/specguard)
 [![Release](https://img.shields.io/github/v/release/PetBr1995/specguard)](https://github.com/PetBr1995/specguard/releases)
 ![Node.js](https://img.shields.io/badge/Node.js-20+-339933?logo=nodedotjs&logoColor=white)
 [![Marketplace](https://img.shields.io/badge/GitHub%20Marketplace-SpecGuard-blue?logo=github)](https://github.com/marketplace/actions/specguard-spec-drift-check)
@@ -78,13 +79,26 @@ Verificado com o cliente oficial do SDK do MCP (`@modelcontextprotocol/sdk`): co
 
 ![Cliente MCP conectando ao servidor do SpecGuard, listando as tools e consultando requisitos da demo](docs/demo-mcp.gif)
 
-No Claude Code, depois de `cd cli && npm run build`:
+No Claude Code, sem clonar nem compilar nada (pacote [`@petbr1995/specguard`](https://www.npmjs.com/package/@petbr1995/specguard) no npm):
 
 ```bash
-claude mcp add specguard -- node /caminho/para/specguard/cli/dist/cli.js mcp /caminho/do/seu-repo
+claude mcp add specguard -- npx -y @petbr1995/specguard mcp /caminho/do/seu-repo
 ```
 
-Ou, em qualquer cliente, com o arquivo de configuração MCP:
+Ou, em qualquer cliente, com o arquivo de configuração MCP (`npx` baixa a versão mais recente):
+
+```json
+{
+  "mcpServers": {
+    "specguard": {
+      "command": "npx",
+      "args": ["-y", "@petbr1995/specguard", "mcp", "/caminho/do/seu-repo"]
+    }
+  }
+}
+```
+
+Para usar a partir do código-fonte (`cd cli && npm run build`):
 
 ```json
 {
