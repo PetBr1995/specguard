@@ -74,7 +74,15 @@ O SpecGuard inclui um servidor **MCP via `stdio`** (sem dependências externas n
 | `check_requirement` | Inspeciona um requisito específico (`RF1`, `US5`, etc.) e os arquivos de código e teste vinculados |
 | `coverage_report` | Gera o relatório completo de cobertura em Markdown ou JSON |
 
-Exemplo de configuração MCP (após `cd cli && npm run build`):
+Verificado com o cliente oficial do SDK do MCP (`@modelcontextprotocol/sdk`): conecta, lista as 3 tools e executa as chamadas.
+
+No Claude Code, depois de `cd cli && npm run build`:
+
+```bash
+claude mcp add specguard -- node /caminho/para/specguard/cli/dist/cli.js mcp /caminho/do/seu-repo
+```
+
+Ou, em qualquer cliente, com o arquivo de configuração MCP:
 
 ```json
 {
