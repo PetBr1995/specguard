@@ -21,7 +21,7 @@ Uma ferramenta que lê as specs de um repositório (`specs/**/spec.md` e `tasks.
 ## Requisitos funcionais
 - **RF1** — Extrair requisitos de `spec.md`: identificadores `RF\d+`, `RNF\d+` e `US\d+`, com o texto da linha.
 - **RF2** — Extrair tarefas de `tasks.md`: identificador `T\d+`, texto e se está concluída (`✅` ou `[x]`).
-- **RF3** — Varrer o repositório (`.ts`, `.tsx`, `.js`, `.py`), ignorando `node_modules`, `dist` e `.git`, separando arquivos de código e de teste.
+- **RF3** — Varrer o repositório (`.ts`, `.tsx`, `.js`, `.py`, `.go`, `.java`, `.kt`, `.rs`, `.rb`, `.cs`, `.php`; `.yml`, `.yaml`, `.sh` e `.sql` só quando têm `@req`), ignorando `node_modules`, `dist` e `.git`, separando arquivos de código e de teste.
 - **RF4** — Vincular requisitos a arquivos por marcação explícita `@req <ID>` em comentários.
 - **RF5** — Classificar cada requisito: `testado` (vínculo em teste), `implementado` (só em código), `ausente` (sem vínculo).
 - **RF6** — Listar arquivos de código sem nenhum vínculo como "código fora da spec".

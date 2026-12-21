@@ -3,6 +3,7 @@
 [![CI](https://github.com/PetBr1995/specguard/actions/workflows/ci.yml/badge.svg)](https://github.com/PetBr1995/specguard/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/PetBr1995/specguard)](https://github.com/PetBr1995/specguard/releases)
 ![Node.js](https://img.shields.io/badge/Node.js-20+-339933?logo=nodedotjs&logoColor=white)
+[![Marketplace](https://img.shields.io/badge/GitHub%20Marketplace-SpecGuard-blue?logo=github)](https://github.com/marketplace/actions/specguard-spec-drift-check)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 > Detecta **spec drift**: o que a spec promete × o que o código entrega.
@@ -88,6 +89,8 @@ Exemplo de configuração MCP (após `cd cli && npm run build`):
 
 ## Usar como GitHub Action
 
+Disponível no [GitHub Marketplace](https://github.com/marketplace/actions/specguard-spec-drift-check).
+
 ```yaml
 on: pull_request
 
@@ -100,7 +103,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: PetBr1995/specguard@v0.1.0
+      - uses: PetBr1995/specguard@v0.2.1
 ```
 
 O relatório aparece no resumo da execução e em um comentário no pull request, atualizado a cada push. O job falha se houver requisito ausente.
@@ -115,7 +118,7 @@ Em PRs vindos de forks o token é somente leitura: o comentário é pulado com u
 
 ## Como vincular código a requisitos
 
-Adicione um comentário no arquivo:
+Adicione um comentário no arquivo. O SpecGuard varre TypeScript, JavaScript, Python, Go, Java, Kotlin, Rust, Ruby, C# e PHP; arquivos `.yml`, `.yaml`, `.sh` e `.sql` só entram na análise quando têm `@req`:
 
 ```ts
 // @req RF1 RF2

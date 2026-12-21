@@ -1,6 +1,6 @@
 {
   "name": "specguard",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Detecta spec drift entre specs do Spec Kit e o código",
   "bin": {
     "specguard": "dist/cli.js"
