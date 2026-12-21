@@ -29,11 +29,12 @@ Legenda: ✅ feito · ⬜ a fazer
 
 ## Fase 4 — Servidor MCP (RF11)
 - ✅ T040 Servidor stdio com `list_requirements`, `check_requirement`, `coverage_report`
-- ⬜ T041 Configurar no Claude Code e gravar demo
+- ✅ T041 Verificar o servidor com o cliente oficial do MCP e documentar a configuração no Claude Code
+- ⬜ T042 Gravar a demo do MCP dentro do Claude Code
 
 ## Fase 5 — CI e portfólio
 - ✅ T050 GitHub Action que roda `specguard check` e comenta no PR
 - ✅ T051 README com vídeo/GIF do antes/depois
 - ✅ T052 Post no LinkedIn
 - ✅ T053 Publicar a Action no GitHub Marketplace (v0.2.1)
-- ⬜ T054 Publicar a CLI no npm para `npx specguard mcp`
+- ⬜ T054 Publicar a CLI no npm para `npx` (o nome `specguard` já é de outro mantenedor; usar nome com escopo)

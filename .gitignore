@@ -5,3 +5,5 @@ coverage/
 __pycache__/
 .pytest_cache/
 .venv/
+cli/README.md
+cli/LICENSE

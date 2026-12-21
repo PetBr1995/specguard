@@ -1,6 +1,6 @@
 {
   "name": "specguard",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Detecta spec drift entre specs do Spec Kit e o código",
   "bin": {
     "specguard": "dist/cli.js"
@@ -28,6 +28,8 @@
   "scripts": {
     "build": "tsc",
     "prepublishOnly": "npm run build",
+    "prepack": "cp ../README.md ../LICENSE .",
+    "postpack": "rm -f README.md LICENSE",
     "check": "tsx src/cli.ts check",
     "suggest": "tsx src/cli.ts suggest",
     "mcp": "tsx src/cli.ts mcp",
