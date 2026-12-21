@@ -76,6 +76,8 @@ O SpecGuard inclui um servidor **MCP via `stdio`** (sem dependências externas n
 
 Verificado com o cliente oficial do SDK do MCP (`@modelcontextprotocol/sdk`): conecta, lista as 3 tools e executa as chamadas.
 
+![Cliente MCP conectando ao servidor do SpecGuard, listando as tools e consultando requisitos da demo](docs/demo-mcp.gif)
+
 No Claude Code, depois de `cd cli && npm run build`:
 
 ```bash
