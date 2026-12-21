@@ -1,5 +1,5 @@
 // @req RF3 RNF2
-import { isConfigFile, isSourceFile, isTestFile } from "../src/code/classify";
+import { isConfigFile, isLinkOnlyFile, isSourceFile, isTestFile } from "../src/code/classify";
 
 describe("isTestFile", () => {
   it.each([
@@ -8,7 +8,12 @@ describe("isTestFile", () => {
     ["src/user.spec.tsx", true],
     ["embedder/tests/test_chunking.py", true],
     ["pkg/chunk_test.py", true],
+    ["pkg/user_test.go", true],
+    ["src/test/java/UserTest.java", true],
+    ["app/UserServiceTests.cs", true],
+    ["spec/user_spec.rb", true],
     ["src/app.ts", false],
+    ["pkg/user.go", false],
     ["src/contest.py", false],
   ])("%s → %s", (path, expected) => {
     expect(isTestFile(path)).toBe(expected);
@@ -21,6 +26,15 @@ describe("isSourceFile", () => {
     expect(isSourceFile("a.py")).toBe(true);
     expect(isSourceFile("types.d.ts")).toBe(false);
     expect(isSourceFile("README.md")).toBe(false);
+  });
+  it("aceita Go, Java, Kotlin, Rust, Ruby, C# e PHP", () => {
+    for (const f of ["main.go", "A.java", "A.kt", "lib.rs", "a.rb", "A.cs", "a.php"]) expect(isSourceFile(f)).toBe(true);
+  });
+  it("YAML, shell e SQL são só de vínculo, não código", () => {
+    expect(isLinkOnlyFile("action.yml")).toBe(true);
+    expect(isLinkOnlyFile("db/init.sql")).toBe(true);
+    expect(isSourceFile("action.yml")).toBe(false);
+    expect(isLinkOnlyFile("src/app.ts")).toBe(false);
   });
 });
 

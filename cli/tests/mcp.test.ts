@@ -1,4 +1,5 @@
 // @req US5 RF11 RNF2
+import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { handleMcpRequest } from "../src/mcp/server";
 
@@ -83,5 +84,13 @@ describe("MCP stdio server (RF11)", () => {
       DEMO,
     );
     expect((noSpec?.result as { isError?: boolean }).isError).toBe(true);
+  });
+});
+
+describe("versão do servidor MCP", () => {
+  it("é igual à versão do package.json (evita divergência entre release e servidor)", () => {
+    const pkg = JSON.parse(readFileSync(resolve(__dirname, "../package.json"), "utf8")) as { version: string };
+    const init = handleMcpRequest({ jsonrpc: "2.0", id: 1, method: "initialize" }, DEMO);
+    expect((init?.result as { serverInfo: { version: string } }).serverInfo.version).toBe(pkg.version);
   });
 });

@@ -143,7 +143,7 @@ export function handleMcpRequest(req: JsonRpcRequest, defaultRoot = process.cwd(
       result: {
         protocolVersion: PROTOCOL_VERSION,
         capabilities: { tools: {} },
-        serverInfo: { name: "specguard", version: "0.2.0" },
+        serverInfo: { name: "specguard", version: "0.2.1" },
       },
     };
   }
