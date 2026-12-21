@@ -30,7 +30,7 @@ Legenda: ✅ feito · ⬜ a fazer
 ## Fase 4 — Servidor MCP (RF11)
 - ✅ T040 Servidor stdio com `list_requirements`, `check_requirement`, `coverage_report`
 - ✅ T041 Verificar o servidor com o cliente oficial do MCP e documentar a configuração no Claude Code
-- ✅ T042 Gravar a demo do MCP (cliente oficial do SDK; a gravação dentro da interface do Claude Code fica como melhoria)
+- ✅ T042 Gravar a demo do MCP (sessão real do Claude Code com o servidor via npx)
 
 ## Fase 5 — CI e portfólio
 - ✅ T050 GitHub Action que roda `specguard check` e comenta no PR
