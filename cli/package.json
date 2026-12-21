@@ -1,7 +1,10 @@
 {
-  "name": "specguard",
+  "name": "@petbr1995/specguard",
   "version": "0.2.2",
   "description": "Detecta spec drift entre specs do Spec Kit e o código",
+  "publishConfig": {
+    "access": "public"
+  },
   "bin": {
     "specguard": "dist/cli.js"
   },
