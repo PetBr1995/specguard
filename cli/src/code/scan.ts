@@ -2,7 +2,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 import type { SourceFile, SpecGuardConfig } from "../types";
-import { IGNORED_DIRS, isConfigFile, isSourceFile, isTestFile } from "./classify";
+import { IGNORED_DIRS, isConfigFile, isLinkOnlyFile, isSourceFile, isTestFile } from "./classify";
 
 /** Percorre o repositório e devolve os arquivos-fonte (I/O — borda do sistema). */
 export function scanRepo(root: string, ignore: string[] = []): SourceFile[] {
@@ -15,8 +15,11 @@ export function scanRepo(root: string, ignore: string[] = []): SourceFile[] {
         continue;
       }
       const rel = relative(root, join(dir, entry.name)).replace(/\\/g, "/");
-      if (!isSourceFile(rel) || isConfigFile(rel)) continue;
-      files.push({ path: rel, isTest: isTestFile(rel), content: readFileSync(join(dir, entry.name), "utf8") });
+      const linkOnly = isLinkOnlyFile(rel);
+      if ((!isSourceFile(rel) && !linkOnly) || isConfigFile(rel)) continue;
+      const content = readFileSync(join(dir, entry.name), "utf8");
+      if (linkOnly && !content.includes("@req")) continue;
+      files.push({ path: rel, isTest: isTestFile(rel), content });
     }
   };
   walk(root);

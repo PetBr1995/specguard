@@ -35,3 +35,5 @@ Legenda: ✅ feito · ⬜ a fazer
 - ✅ T050 GitHub Action que roda `specguard check` e comenta no PR
 - ✅ T051 README com vídeo/GIF do antes/depois
 - ✅ T052 Post no LinkedIn
+- ✅ T053 Publicar a Action no GitHub Marketplace (v0.2.1)
+- ⬜ T054 Publicar a CLI no npm para `npx specguard mcp`
